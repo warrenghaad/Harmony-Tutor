@@ -1,12 +1,48 @@
-// template
-const tintColorLight = "#2f95dc";
-
-export default {
+const Colors = {
+  dark: {
+    background: "#0A0E1A",
+    surface: "#141827",
+    surfaceElevated: "#1C2137",
+    border: "#2A3050",
+    borderLight: "#1E2440",
+    text: "#F0F0F5",
+    textSecondary: "#8B8FA8",
+    textTertiary: "#5C6180",
+    accent: "#D4A843",
+    accentLight: "#E8C76A",
+    accentDim: "rgba(212, 168, 67, 0.15)",
+    tint: "#D4A843",
+    classical: "#7B8CDE",
+    jazz: "#E8945A",
+    pop: "#D46B8C",
+    composition: "#5BC4A8",
+    success: "#4CAF7D",
+    error: "#E85A5A",
+    tabIconDefault: "#5C6180",
+    tabIconSelected: "#D4A843",
+  },
   light: {
-    text: "#000",
-    background: "#fff",
-    tint: tintColorLight,
-    tabIconDefault: "#ccc",
-    tabIconSelected: tintColorLight,
+    background: "#F5F3EE",
+    surface: "#FFFFFF",
+    surfaceElevated: "#FFFFFF",
+    border: "#E0DDD5",
+    borderLight: "#EBE8E2",
+    text: "#1A1A2E",
+    textSecondary: "#6B6B80",
+    textTertiary: "#9B9BAA",
+    accent: "#B8892E",
+    accentLight: "#D4A843",
+    accentDim: "rgba(184, 137, 46, 0.12)",
+    tint: "#B8892E",
+    classical: "#5A6BC4",
+    jazz: "#D4763A",
+    pop: "#C45070",
+    composition: "#3BA888",
+    success: "#3A9468",
+    error: "#D44040",
+    tabIconDefault: "#9B9BAA",
+    tabIconSelected: "#B8892E",
   },
 };
+
+export default Colors;
