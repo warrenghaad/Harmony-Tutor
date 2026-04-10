@@ -82,7 +82,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       let systemPrompt = MUSIC_TUTOR_SYSTEM_PROMPT;
       if (lessonContext) {
-        systemPrompt += `\n\nCurrent lesson context: The student is working on "${lessonContext.title}" (Rung ${lessonContext.rung || "5"}, Style: ${lessonContext.style || "cross-style"}). Focus responses on this topic with guitar-friendly, tremor-aware exercises.`;
+        const rungNum = lessonContext.rung || "5";
+        const style = lessonContext.style || "cross-style";
+        const contextTitle = lessonContext.title || "";
+        systemPrompt += `\n\nCURRENT SESSION CONTEXT:
+The student has set specific context for this conversation:
+- Focus: ${contextTitle}
+- Learning Ladder Rung: ${rungNum}
+- Style: ${style}
+
+Tailor every response to this context. Reference the relevant rung concepts. Design exercises that are guitar-friendly and tremor-aware. If the student asks general questions, anchor your answers to their current focus area. Build on what they've told you they're working on.`;
       }
 
       const stream = await openai.chat.completions.create({

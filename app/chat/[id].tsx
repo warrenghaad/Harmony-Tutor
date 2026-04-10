@@ -35,11 +35,62 @@ export default function ChatDetailScreen() {
   const [localMessages, setLocalMessages] = useState<ChatMessage[]>([]);
   const flatListRef = useRef<FlatList>(null);
 
+  const [hasAutoGreeted, setHasAutoGreeted] = useState(false);
+
   useEffect(() => {
     if (conversation) {
       setLocalMessages(conversation.messages);
     }
   }, [conversation?.messages.length]);
+
+  useEffect(() => {
+    if (
+      conversation &&
+      conversation.lessonContext &&
+      conversation.messages.length === 0 &&
+      !hasAutoGreeted &&
+      !isSending
+    ) {
+      setHasAutoGreeted(true);
+      generateGreeting();
+    }
+  }, [conversation?.id, conversation?.lessonContext, conversation?.messages.length, hasAutoGreeted, isSending]);
+
+  const generateGreeting = useCallback(async () => {
+    if (!conversation?.lessonContext || !id) return;
+    setIsSending(true);
+    setStreamingContent("");
+
+    const ctx = conversation.lessonContext;
+    const greetingPrompt = `The student just opened a new session focused on: ${ctx.title}. ${ctx.rung ? `They are working on Rung ${ctx.rung} of the Learning Ladder.` : ""} ${ctx.style !== "cross-style" ? `Style focus: ${ctx.style}.` : ""} Greet them warmly and briefly (2-3 sentences). Acknowledge their focus area and suggest one thing to explore today. Be encouraging and specific to their context. Do not repeat back the rung description verbatim.`;
+
+    try {
+      const apiMessages = [{ role: "user" as const, content: greetingPrompt }];
+      let accumulated = "";
+      await streamChat(
+        apiMessages,
+        (chunk) => {
+          accumulated += chunk;
+          setStreamingContent(accumulated);
+        },
+        { style: ctx.style, title: ctx.title }
+      );
+
+      const assistantMessage: ChatMessage = {
+        id: generateId(),
+        role: "assistant",
+        content: accumulated,
+        timestamp: Date.now(),
+      };
+      setLocalMessages([assistantMessage]);
+      await updateConversationMessages(id, [assistantMessage]);
+    } catch (error) {
+      console.error("Greeting error:", error);
+    } finally {
+      setIsSending(false);
+      setStreamingContent("");
+    }
+  }, [conversation?.lessonContext, id, updateConversationMessages]);
 
   const handleSend = useCallback(async () => {
     const trimmed = input.trim();
