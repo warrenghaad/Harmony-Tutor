@@ -27,8 +27,8 @@ Preferred communication style: Simple, everyday language.
 - **Key screens**:
   - `app/(tabs)/index.tsx` — Dashboard with progress summary and quick-start
   - `app/(tabs)/lessons.tsx` — The Learning Ladder (7 rungs of lessons, expandable)
-  - `app/(tabs)/chat.tsx` — Conversation list
-  - `app/chat/[id].tsx` — Individual chat with AI tutor (streaming SSE)
+  - `app/(tabs)/chat.tsx` — Conversation list with context picker modal (select rung, style, topic before starting a chat)
+  - `app/chat/[id].tsx` — Individual chat with AI tutor (streaming SSE). Auto-generates a contextual greeting when the conversation has pre-loaded context.
   - `app/lesson/[id].tsx` — Lesson detail with notes, completion toggle, and link to start a chat in that lesson's context
   - `app/(tabs)/practice.tsx` — Log practice sessions with body state, concept, and reflection
 
