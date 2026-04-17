@@ -16,12 +16,14 @@ import { LinearGradient } from "expo-linear-gradient";
 import Colors from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import { LADDER_DATA, getStyleColor } from "@/lib/lessons";
+import { useResponsive } from "@/hooks/useResponsive";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
+  const { contentMaxWidth, contentPadding, isTabletOrLarger, isDesktop } = useResponsive();
   const {
     lessonProgress,
     practiceEntries,
@@ -65,11 +67,13 @@ export default function HomeScreen() {
           {
             paddingTop: insets.top + 16 + webTopInset,
             paddingBottom: insets.bottom + 100,
+            paddingHorizontal: contentPadding,
           },
         ]}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="automatic"
       >
+        <View style={[styles.contentWrap, { maxWidth: contentMaxWidth }]}>
         <View style={styles.header}>
           <Text style={[styles.greeting, { color: theme.textSecondary, fontFamily: "DMSans_500Medium" }]}>
             Welcome back
@@ -138,10 +142,13 @@ export default function HomeScreen() {
           Quick Actions
         </Text>
 
+        <View style={[styles.actionsGrid, isTabletOrLarger && styles.actionsGridWide]}>
+
         <Pressable
           onPress={handleNewChat}
           style={({ pressed }) => [
             styles.actionCard,
+            isTabletOrLarger && styles.actionCardWide,
             {
               backgroundColor: theme.accentDim,
               borderColor: theme.accent,
@@ -170,6 +177,7 @@ export default function HomeScreen() {
           onPress={handleStartLesson}
           style={({ pressed }) => [
             styles.actionCard,
+            isTabletOrLarger && styles.actionCardWide,
             {
               backgroundColor: theme.surface,
               borderColor: theme.borderLight,
@@ -201,6 +209,7 @@ export default function HomeScreen() {
           }}
           style={({ pressed }) => [
             styles.actionCard,
+            isTabletOrLarger && styles.actionCardWide,
             {
               backgroundColor: theme.surface,
               borderColor: theme.borderLight,
@@ -224,10 +233,12 @@ export default function HomeScreen() {
           <Ionicons name="chevron-forward" size={18} color={theme.textTertiary} />
         </Pressable>
 
+        </View>
+
         <Text style={[styles.sectionTitle, { color: theme.text, fontFamily: "DMSans_600SemiBold" }]}>
           The 3 Layers
         </Text>
-        <View style={styles.layersContainer}>
+        <View style={[styles.layersContainer, isTabletOrLarger && styles.layersContainerWide]}>
           {[
             { icon: "body" as const, label: "Body State", desc: "Am I safe, loose, and continuous?", color: Colors.dark.composition },
             { icon: "bulb" as const, label: "Concept", desc: "What harmonic idea am I inhabiting?", color: Colors.dark.jazz },
@@ -235,7 +246,11 @@ export default function HomeScreen() {
           ].map((layer, i) => (
             <View
               key={i}
-              style={[styles.layerCard, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}
+              style={[
+                styles.layerCard,
+                isTabletOrLarger && styles.layerCardWide,
+                { backgroundColor: theme.surface, borderColor: theme.borderLight },
+              ]}
             >
               <View style={[styles.layerDot, { backgroundColor: layer.color }]} />
               <View style={styles.layerText}>
@@ -249,6 +264,7 @@ export default function HomeScreen() {
             </View>
           ))}
         </View>
+        </View>
       </ScrollView>
     </View>
   );
@@ -256,7 +272,8 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20 },
+  scrollContent: { alignItems: "center" },
+  contentWrap: { width: "100%", alignSelf: "center" },
   header: { marginBottom: 24 },
   greeting: { fontSize: 15, marginBottom: 4 },
   title: { fontSize: 32 },
@@ -298,12 +315,24 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 24 },
   statLabel: { fontSize: 12 },
   sectionTitle: { fontSize: 18, marginBottom: 14 },
+  actionsGrid: {},
+  actionsGridWide: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
+    marginBottom: 12,
+  },
   actionCard: {
     flexDirection: "row",
     alignItems: "center",
     padding: 16,
     borderRadius: 14,
     marginBottom: 10,
+  },
+  actionCardWide: {
+    flex: 1,
+    minWidth: 280,
+    marginBottom: 0,
   },
   actionIcon: {
     width: 40,
@@ -317,6 +346,7 @@ const styles = StyleSheet.create({
   actionTitle: { fontSize: 16, marginBottom: 2 },
   actionSub: { fontSize: 13 },
   layersContainer: { gap: 8, marginBottom: 20 },
+  layersContainerWide: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   layerCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -324,6 +354,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
+  layerCardWide: { flex: 1, minWidth: 240 },
   layerDot: {
     width: 10,
     height: 10,

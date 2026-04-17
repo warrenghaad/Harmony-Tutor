@@ -24,6 +24,7 @@ Preferred communication style: Simple, everyday language.
 - **Local Storage**: `@react-native-async-storage/async-storage` persists all user data on-device. This means no login required and data survives app restarts.
 - **Styling**: Manual StyleSheet-based styling with a centralized `constants/colors.ts` theme file. Supports light/dark mode via `useColorScheme`. Font: DM Sans (via `@expo-google-fonts/dm-sans`).
 - **UI Libraries**: `expo-blur`, `expo-linear-gradient`, `expo-glass-effect`, `expo-haptics` for tactile feedback, `react-native-reanimated` for animations, `react-native-gesture-handler`.
+- **Responsive desktop layout**: `hooks/useResponsive.ts` exposes `contentMaxWidth`, `contentPadding`, and `isTabletOrLarger` breakpoints. All tab screens center content within a max-width (760px tablet, 1100px desktop, 1280px wide) and switch to multi-column grids — Home renders Quick Actions and The 3 Layers as horizontal rows, Lessons shows a 2-column lesson grid per rung, Tutor and Practice use FlatList `numColumns={2}`, and the Chat detail centers messages and input within the same container.
 - **Key screens**:
   - `app/(tabs)/index.tsx` — Dashboard with progress summary and quick-start
   - `app/(tabs)/lessons.tsx` — The Learning Ladder (7 rungs of lessons, expandable)

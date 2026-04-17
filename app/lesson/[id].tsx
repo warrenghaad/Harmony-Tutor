@@ -15,6 +15,7 @@ import * as Haptics from "expo-haptics";
 import Colors from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import { getLessonById, getRungForLesson, getStyleColor } from "@/lib/lessons";
+import { useResponsive } from "@/hooks/useResponsive";
 
 export default function LessonDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -22,6 +23,7 @@ export default function LessonDetailScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
+  const { contentMaxWidth, contentPadding } = useResponsive();
   const { lessonProgress, updateLessonProgress, createConversation } = useApp();
 
   const lesson = id ? getLessonById(id) : undefined;
@@ -88,10 +90,11 @@ export default function LessonDetailScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 100 }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 100, paddingHorizontal: contentPadding }]}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="automatic"
       >
+        <View style={{ width: "100%", maxWidth: contentMaxWidth, alignSelf: "center" }}>
         <View style={styles.titleSection}>
           <View style={[styles.styleTag, { backgroundColor: styleColor }]}>
             <Text style={[styles.styleTagText, { fontFamily: "DMSans_500Medium" }]}>
@@ -218,6 +221,7 @@ export default function LessonDetailScreen() {
             </Text>
           </Pressable>
         </View>
+        </View>
       </ScrollView>
     </View>
   );
@@ -244,7 +248,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   scrollContent: {
-    paddingHorizontal: 20,
     paddingTop: 20,
   },
   titleSection: {

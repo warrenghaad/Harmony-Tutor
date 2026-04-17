@@ -18,6 +18,7 @@ import Colors from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import { PracticeEntry } from "@/lib/storage";
 import { getStyleColor } from "@/lib/lessons";
+import { useResponsive } from "@/hooks/useResponsive";
 
 const STYLE_OPTIONS = ["classical", "jazz", "pop", "composition"];
 const DURATION_OPTIONS = [5, 10, 15, 20, 30, 45, 60];
@@ -28,6 +29,7 @@ export default function PracticeScreen() {
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
   const { practiceEntries, addPracticeEntry, removePracticeEntry, getTotalPracticeMinutes, getRecentPractice } = useApp();
+  const { contentMaxWidth, contentPadding, isTabletOrLarger } = useResponsive();
 
   const [showModal, setShowModal] = useState(false);
   const [selectedStyle, setSelectedStyle] = useState("composition");
@@ -83,7 +85,7 @@ export default function PracticeScreen() {
   const renderItem = ({ item }: { item: PracticeEntry }) => (
     <Pressable
       onLongPress={() => handleDelete(item.id)}
-      style={[styles.entryCard, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}
+      style={[styles.entryCard, isTabletOrLarger && { flex: 1 }, { backgroundColor: theme.surface, borderColor: theme.borderLight }]}
     >
       <View style={styles.entryHeader}>
         <View style={[styles.styleIndicator, { backgroundColor: getStyleColor(item.style) }]} />
@@ -135,7 +137,7 @@ export default function PracticeScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <View style={[styles.header, { paddingTop: insets.top + 16 + webTopInset }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 16 + webTopInset, paddingHorizontal: contentPadding, maxWidth: contentMaxWidth, width: "100%", alignSelf: "center" }]}>
         <View>
           <Text style={[styles.title, { color: theme.text, fontFamily: "DMSans_700Bold" }]}>
             Practice
@@ -164,10 +166,13 @@ export default function PracticeScreen() {
       </View>
 
       <FlatList
+        key={isTabletOrLarger ? "two-col" : "one-col"}
         data={practiceEntries}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-        contentContainerStyle={[styles.listContent, { paddingBottom: insets.bottom + 100 }]}
+        numColumns={isTabletOrLarger ? 2 : 1}
+        columnWrapperStyle={isTabletOrLarger ? { gap: 12 } : undefined}
+        contentContainerStyle={[styles.listContent, { paddingBottom: insets.bottom + 100, paddingHorizontal: contentPadding, maxWidth: contentMaxWidth, width: "100%", alignSelf: "center" }]}
         showsVerticalScrollIndicator={false}
         scrollEnabled={practiceEntries.length > 0}
         ListEmptyComponent={
@@ -371,7 +376,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    paddingHorizontal: 20,
     paddingBottom: 16,
   },
   title: { fontSize: 28 },
@@ -383,7 +387,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  listContent: { paddingHorizontal: 20 },
+  listContent: {},
   entryCard: {
     padding: 16,
     borderRadius: 14,

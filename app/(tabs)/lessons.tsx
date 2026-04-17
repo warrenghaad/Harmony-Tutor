@@ -15,12 +15,14 @@ import * as Haptics from "expo-haptics";
 import Colors from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import { LADDER_DATA, getStyleColor } from "@/lib/lessons";
+import { useResponsive } from "@/hooks/useResponsive";
 
 export default function LessonsScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
+  const { contentMaxWidth, contentPadding, isTabletOrLarger, isDesktop } = useResponsive();
   const { lessonProgress, getCompletedCountForRung } = useApp();
   const [expandedRung, setExpandedRung] = useState<number | null>(5);
 
@@ -49,11 +51,13 @@ export default function LessonsScreen() {
           {
             paddingTop: insets.top + 16 + webTopInset,
             paddingBottom: insets.bottom + 100,
+            paddingHorizontal: contentPadding,
           },
         ]}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="automatic"
       >
+        <View style={[styles.contentWrap, { maxWidth: contentMaxWidth }]}>
         <Text style={[styles.title, { color: theme.text, fontFamily: "DMSans_700Bold" }]}>
           Learning Ladder
         </Text>
@@ -132,6 +136,7 @@ export default function LessonsScreen() {
                     ))}
                   </View>
 
+                  <View style={isTabletOrLarger ? styles.lessonsGridWide : undefined}>
                   {rung.lessons.map((lesson) => {
                     const done = isLessonCompleted(lesson.id);
                     const styleColor = getStyleColor(lesson.style);
@@ -142,6 +147,7 @@ export default function LessonsScreen() {
                         onPress={() => handleLessonPress(lesson.id)}
                         style={({ pressed }) => [
                           styles.lessonCard,
+                          isTabletOrLarger && styles.lessonCardWide,
                           {
                             backgroundColor: theme.surface,
                             borderColor: done ? Colors.dark.success : theme.borderLight,
@@ -179,11 +185,13 @@ export default function LessonsScreen() {
                       </Pressable>
                     );
                   })}
+                  </View>
                 </View>
               )}
             </View>
           );
         })}
+        </View>
       </ScrollView>
     </View>
   );
@@ -191,7 +199,8 @@ export default function LessonsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20 },
+  scrollContent: { alignItems: "center" },
+  contentWrap: { width: "100%", alignSelf: "center" },
   title: { fontSize: 28, marginBottom: 4 },
   subtitle: { fontSize: 15, marginBottom: 24 },
   rungContainer: { marginBottom: 12 },
@@ -223,6 +232,12 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   lessonsContainer: { paddingLeft: 10, paddingTop: 12, gap: 10 },
+  lessonsGridWide: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
+    marginTop: 8,
+  },
   rungDesc: { fontSize: 14, lineHeight: 20, marginBottom: 8, paddingHorizontal: 6 },
   readyWhenContainer: {
     paddingHorizontal: 6,
@@ -236,6 +251,11 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     position: "relative",
+  },
+  lessonCardWide: {
+    flex: 1,
+    minWidth: 280,
+    maxWidth: "48%",
   },
   styleTag: {
     alignSelf: "flex-start",

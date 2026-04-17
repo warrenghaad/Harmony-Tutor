@@ -19,6 +19,7 @@ import Colors from "@/constants/colors";
 import { useApp } from "@/contexts/AppContext";
 import { ChatMessage, generateId } from "@/lib/storage";
 import { streamChat } from "@/lib/chat-stream";
+import { useResponsive } from "@/hooks/useResponsive";
 
 export default function ChatDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -26,6 +27,7 @@ export default function ChatDetailScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
+  const { contentMaxWidth, contentPadding, isTabletOrLarger } = useResponsive();
   const { conversations, updateConversationMessages } = useApp();
   const conversation = conversations.find((c) => c.id === id);
 
@@ -255,7 +257,7 @@ export default function ChatDetailScreen() {
           keyExtractor={(item) => item.id}
           renderItem={renderMessage}
           inverted
-          contentContainerStyle={styles.messagesList}
+          contentContainerStyle={[styles.messagesList, { maxWidth: contentMaxWidth, width: "100%", alignSelf: "center", paddingHorizontal: contentPadding }]}
           showsVerticalScrollIndicator={false}
           keyboardDismissMode="interactive"
           keyboardShouldPersistTaps="handled"
@@ -292,6 +294,7 @@ export default function ChatDetailScreen() {
         />
 
         <View style={[styles.inputContainer, { backgroundColor: theme.surface, borderTopColor: theme.borderLight, paddingBottom: Math.max(insets.bottom, webBottomInset) + 8 }]}>
+          <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, maxWidth: contentMaxWidth, width: "100%", alignSelf: "center", paddingHorizontal: contentPadding - 12 }}>
           <TextInput
             style={[styles.textInput, { backgroundColor: theme.surfaceElevated, color: theme.text, borderColor: theme.borderLight, fontFamily: "DMSans_400Regular" }]}
             placeholder="Ask Maestro..."
@@ -317,6 +320,7 @@ export default function ChatDetailScreen() {
           >
             <Ionicons name="arrow-up" size={20} color="#fff" />
           </Pressable>
+          </View>
         </View>
       </KeyboardAvoidingView>
     </View>
