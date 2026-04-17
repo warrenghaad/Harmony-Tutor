@@ -187,6 +187,16 @@ function configureExpoAndLanding(app: express.Application) {
     }
 
     if (req.path === "/") {
+      const webIndexPath = path.resolve(
+        process.cwd(),
+        "static-build",
+        "web",
+        "index.html",
+      );
+      if (fs.existsSync(webIndexPath)) {
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        return res.status(200).send(fs.readFileSync(webIndexPath, "utf-8"));
+      }
       return serveLandingPage({
         req,
         res,
@@ -198,8 +208,31 @@ function configureExpoAndLanding(app: express.Application) {
     next();
   });
 
+  app.get("/landing", (req: Request, res: Response) => {
+    return serveLandingPage({ req, res, landingPageTemplate, appName });
+  });
+
   app.use("/assets", express.static(path.resolve(process.cwd(), "assets")));
+  app.use(express.static(path.resolve(process.cwd(), "static-build", "web")));
   app.use(express.static(path.resolve(process.cwd(), "static-build")));
+
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith("/api")) return next();
+    if (req.method !== "GET") return next();
+    if (req.header("expo-platform")) return next();
+    if (path.extname(req.path)) return next();
+    const webIndexPath = path.resolve(
+      process.cwd(),
+      "static-build",
+      "web",
+      "index.html",
+    );
+    if (fs.existsSync(webIndexPath)) {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.status(200).send(fs.readFileSync(webIndexPath, "utf-8"));
+    }
+    return next();
+  });
 
   log("Expo routing: Checking expo-platform header on / and /manifest");
 }
