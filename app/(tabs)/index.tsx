@@ -75,12 +75,31 @@ export default function HomeScreen() {
       >
         <View style={[styles.contentWrap, { maxWidth: contentMaxWidth }]}>
         <View style={styles.header}>
-          <Text style={[styles.greeting, { color: theme.textSecondary, fontFamily: "DMSans_500Medium" }]}>
-            Welcome back
-          </Text>
-          <Text style={[styles.title, { color: theme.text, fontFamily: "DMSans_700Bold" }]}>
-            Maestro
-          </Text>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.greeting, { color: theme.textSecondary, fontFamily: "DMSans_500Medium" }]}>
+              Welcome back
+            </Text>
+            <Text style={[styles.title, { color: theme.text, fontFamily: "DMSans_700Bold" }]}>
+              Maestro
+            </Text>
+          </View>
+          <Pressable
+            onPress={() => {
+              if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.push("/about");
+            }}
+            style={({ pressed }) => [
+              styles.aboutButton,
+              {
+                backgroundColor: theme.surface,
+                borderColor: theme.borderLight,
+                opacity: pressed ? 0.7 : 1,
+              },
+            ]}
+            testID="about-button"
+          >
+            <Ionicons name="information-circle-outline" size={22} color={theme.accent} />
+          </Pressable>
         </View>
 
         <LinearGradient
@@ -274,7 +293,15 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { alignItems: "center" },
   contentWrap: { width: "100%", alignSelf: "center" },
-  header: { marginBottom: 24 },
+  header: { marginBottom: 24, flexDirection: "row", alignItems: "center", gap: 12 },
+  aboutButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   greeting: { fontSize: 15, marginBottom: 4 },
   title: { fontSize: 32 },
   currentRungCard: {
