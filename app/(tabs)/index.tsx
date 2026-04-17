@@ -39,7 +39,9 @@ export default function HomeScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const theme = isDark ? Colors.dark : Colors.light;
-  const { contentMaxWidth, contentPadding } = useResponsive();
+  const { width, contentMaxWidth, contentPadding, isMobile } = useResponsive();
+  const sideInset = Math.max(contentPadding, (width - contentMaxWidth) / 2 + contentPadding);
+  const cardWidth = isMobile ? 220 : 260;
 
   const haptic = useCallback(() => {
     if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -188,9 +190,10 @@ export default function HomeScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
+              style={{ width: "100%" }}
               contentContainerStyle={[
                 styles.scrollerContent,
-                { paddingHorizontal: contentPadding },
+                { paddingLeft: sideInset, paddingRight: sideInset },
               ]}
             >
               {section.cards.map((card) => (
@@ -203,6 +206,7 @@ export default function HomeScreen() {
                   style={({ pressed }) => [
                     styles.scrollerCard,
                     {
+                      width: cardWidth,
                       backgroundColor: theme.surface,
                       borderColor: theme.borderLight,
                       opacity: pressed ? 0.85 : 1,
@@ -292,7 +296,6 @@ const styles = StyleSheet.create({
 
   scrollerContent: { gap: 12, paddingVertical: 4 },
   scrollerCard: {
-    width: 240,
     borderRadius: 16,
     borderWidth: 1,
     padding: 16,
