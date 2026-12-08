@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="350" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="350"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-350)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="350" rx="9" ry="9" style="stroke: rgb(86%,88%,89%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(95%,95%,92%); fill-rule: evenodd;"/>
+			<path d="M 142,281 L 184,281 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="184 281, 179.6121 283.3971, 179.6121 278.6029" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="148.387451171875" y="291.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,582) scale(1,-1)">supplies</text>
+			<path d="M 314,281 L 356,281 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="356 281, 351.6121 283.3971, 351.6121 278.6029" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="315.6847412109375" y="291.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,582) scale(1,-1)">transforms</text>
+			<path d="M 421,250 L 421,212 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="421 212, 423.3971 216.3879, 418.6029 216.3879" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="435.670166015625" y="231.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,462) scale(1,-1)">records</text>
+			<path d="M 356,181 L 314,181 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="314 181, 318.3879 178.6029, 318.3879 183.3971" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="317.496142578125" y="191.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,382) scale(1,-1)">compares</text>
+			<path d="M 249,150 L 249,112 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="249 112, 251.3971 116.3879, 246.6029 116.3879" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="261.9469970703125" y="131.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,262) scale(1,-1)">observes</text>
+			<path d="M 314,150 L 365,112 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="365 112, 362.9136 116.5439, 360.0492 112.6995" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<path d="M 128,212 L 199,250 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15;"/>
+			<polygon points="199 250, 194.0002 250.0429, 196.2625 245.816" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<text x="143.723291015625" y="241.0" style="font-family: DV; font-size: 7.1px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,482) scale(1,-1)">guides</text>
+			<path d="M 142,81 L 194,150 Z" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1.15; stroke-dasharray: 3, 2;"/>
+			<polygon points="194 150, 189.4448 147.9385, 193.2735 145.0531" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,48%,50%); fill-rule: evenodd;"/>
+			<rect x="12" y="250" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="12" y="295" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="20" y="300" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,600) scale(1,-1)">Source recording</text>
+			<text x="20" y="278" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,556) scale(1,-1)">Performer + tradition</text>
+			<text x="20" y="263" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,526) scale(1,-1)">Exact phrase location</text>
+			<rect x="184" y="250" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="184" y="295" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="192" y="300" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,600) scale(1,-1)">Phrase model</text>
+			<text x="192" y="278" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,556) scale(1,-1)">Local center + ending</text>
+			<text x="192" y="263" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,526) scale(1,-1)">Intonation + function</text>
+			<rect x="356" y="250" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="356" y="295" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="364" y="300" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,600) scale(1,-1)">Practice exercise</text>
+			<text x="364" y="278" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,556) scale(1,-1)">Keep motif identity</text>
+			<text x="364" y="263" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,526) scale(1,-1)">Change one feature</text>
+			<rect x="12" y="150" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="12" y="195" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="20" y="200" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,400) scale(1,-1)">Tradition / model</text>
+			<text x="20" y="178" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,356) scale(1,-1)">Dromos or maqam</text>
+			<text x="20" y="163" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,326) scale(1,-1)">Recorded conventions</text>
+			<rect x="184" y="150" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="184" y="195" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="192" y="200" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,400) scale(1,-1)">Listening trial</text>
+			<text x="192" y="178" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,356) scale(1,-1)">Hear the same material</text>
+			<text x="192" y="163" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,326) scale(1,-1)">Compare takes A and B</text>
+			<rect x="356" y="150" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="356" y="195" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="364" y="200" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,400) scale(1,-1)">Recorded take</text>
+			<text x="364" y="178" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,356) scale(1,-1)">Played or sung</text>
+			<text x="364" y="163" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,326) scale(1,-1)">One completed study</text>
+			<rect x="12" y="50" width="130" height="62" rx="5" ry="5" style="stroke: rgb(66%,47%,17%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="12" y="95" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(66%,47%,17%); fill-rule: evenodd;"/>
+			<text x="20" y="100" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,200) scale(1,-1)">Atlas context</text>
+			<text x="20" y="78" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,156) scale(1,-1)">Proposed cross-links</text>
+			<text x="20" y="63" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,126) scale(1,-1)">Existing anchors</text>
+			<rect x="184" y="50" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="184" y="95" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="192" y="100" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,200) scale(1,-1)">Perceived expression</text>
+			<text x="192" y="78" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,156) scale(1,-1)">What the music seems</text>
+			<text x="192" y="63" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,126) scale(1,-1)">to express</text>
+			<rect x="356" y="50" width="130" height="62" rx="5" ry="5" style="stroke: rgb(15%,48%,50%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="356" y="95" width="130" height="17" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,16%,21%); fill-rule: evenodd;"/>
+			<text x="364" y="100" style="font-family: DV-Bold; font-size: 9.2px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,200) scale(1,-1)">Felt experience</text>
+			<text x="364" y="78" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,156) scale(1,-1)">What the listener</text>
+			<text x="364" y="63" style="font-family: DV; font-size: 8px;fill: rgb(14%,21%,26%); stroke:none;" transform="translate(0,126) scale(1,-1)">actually experiences</text>
+			<text x="14" y="329" style="font-family: DV-Bold; font-size: 9.5px;fill: rgb(9%,16%,21%); stroke:none;" transform="translate(0,658) scale(1,-1)">PROPOSED PRACTICE MODEL</text>
+			<text x="14" y="27" style="font-family: DV; font-size: 8px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,54) scale(1,-1)">Cross-links: Modal &amp; Parallel Color | Delivery and time | Listening trial</text>
+			<text x="14" y="13" style="font-family: DV; font-size: 7.5px;fill: rgb(36%,41%,45%); stroke:none;" transform="translate(0,26) scale(1,-1)">Dashed link = proposed placement. Source and tradition qualify every phrase.</text>
+		</g>
+	</g>
+</svg>

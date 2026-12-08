@@ -1,0 +1,52 @@
+classDiagram
+    direction TB
+    class Tradition {
+      name
+      performanceModel
+      intonationConvention
+    }
+    class SourceRecording {
+      performer
+      title
+      url
+      sourceLocation
+    }
+    class PhraseModel {
+      localCenter
+      actualLastNote
+      phraseFunction
+      intonationModel
+    }
+    class PracticeExercise {
+      fixedMaterial
+      changedVariable
+      intendedFunction
+    }
+    class RecordedTake {
+      date
+      sourceModel
+      recordingLocation
+    }
+    class ListeningTrial {
+      audibleEvent
+      comparisonCondition
+      uncertainty
+    }
+    class PerceivedExpression {
+      observation
+    }
+    class FeltExperience {
+      observation
+    }
+    class AtlasContext {
+      existingAnchorIds
+      proposedRelations
+    }
+    Tradition "1" --> "many" PhraseModel : qualifies
+    SourceRecording "1" --> "many" PhraseModel : supplies
+    PhraseModel "1" --> "many" PracticeExercise : informs
+    PracticeExercise "1" --> "many" RecordedTake : produces
+    RecordedTake "many" --> "1" ListeningTrial : compared in
+    ListeningTrial --> PerceivedExpression : records
+    ListeningTrial --> FeltExperience : records
+    AtlasContext ..> ListeningTrial : proposed cross-link
